@@ -26,21 +26,21 @@ class Member extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'id_user', 'id');
     }
 
     public function game()
     {
-        return $this->belongsTo(Game::class);
+        return $this->belongsTo(Game::class, 'id_game', 'id');
     }
 
     public function gameRole()
     {
-        return $this->belongsTo(GameRole::class);
+        return $this->belongsTo(GameRole::class, 'id_role_game', 'id');
     }
 
     public function attendance()
     {
-        return $this->hasMany(Attedance::class);
+        return $this->hasMany(Attedance::class, 'id_member', 'id');
     }
 }
